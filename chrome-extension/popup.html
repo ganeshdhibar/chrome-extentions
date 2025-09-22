@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="extension-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7V10C2 16 12 22 12 22S22 16 22 10V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h1>AI Interview Assistant</h1>
+                </div>
+                <div class="tabs">
+                    <button class="tab active" data-tab="assistant">Assistant</button>
+                    <button class="tab" data-tab="history">History</button>
+                    <button class="tab" data-tab="settings">Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assistant Tab -->
+        <div class="tab-content active" id="assistant-tab">
+            <!-- Voice Recognition Status -->
+            <div class="status-card">
+                <div class="status-info">
+                    <svg class="mic-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 1C10.8954 1 10 1.89543 10 3V11C10 12.1046 10.8954 13 12 13C13.1046 13 14 12.1046 14 11V3C14 1.89543 13.1046 1 12 1Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M19 10V11C19 15.4183 15.4183 19 11 19H13C17.4183 19 21 15.4183 21 11V10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 19V23" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 23H16" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span id="voice-status">Voice detection off</span>
+                </div>
+                <button id="voice-toggle" class="btn-secondary">Listen</button>
+            </div>
+
+            <!-- Manual Input -->
+            <div class="card">
+                <h3>Manual Input</h3>
+                <textarea id="question-input" placeholder="Type or paste interview question..." rows="3"></textarea>
+                <button id="generate-btn" class="btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7V10C2 16 12 22 12 22S22 16 22 10V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="11" r="3" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Generate Answer
+                </button>
+            </div>
+
+            <!-- Quick Practice -->
+            <div class="card">
+                <h3>Quick Practice</h3>
+                <div class="quick-questions">
+                    <button class="quick-question" data-question="Tell me about a time you faced a difficult challenge">
+                        Tell me about a time you faced a difficult challenge
+                    </button>
+                    <button class="quick-question" data-question="What are your greatest strengths?">
+                        What are your greatest strengths?
+                    </button>
+                    <button class="quick-question" data-question="Why do you want to work here?">
+                        Why do you want to work here?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Answer Display -->
+            <div id="answer-section" class="card answer-card" style="display: none;">
+                <div class="answer-header">
+                    <h3>AI Generated Answer</h3>
+                    <button id="copy-answer" class="btn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="answer-analysis">
+                    <div class="badges">
+                        <span id="question-type" class="badge">Behavioral</span>
+                        <span id="question-difficulty" class="badge">Medium</span>
+                    </div>
+                </div>
+                <div id="answer-text" class="answer-text"></div>
+                <div class="key-points">
+                    <h4>Key Points</h4>
+                    <ul id="key-points-list"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Tab -->
+        <div class="tab-content" id="history-tab">
+            <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12Z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 7V12L15.5 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>No questions analyzed yet</h3>
+                <p>Start using the assistant to see your history</p>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settings-tab">
+            <div class="settings-section">
+                <h3>Auto-Detection</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span>Automatic question detection</span>
+                        <small>Automatically detect questions during meetings</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="auto-detection" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Notifications</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span>Sound notifications</span>
+                        <small>Play sound when answer is ready</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sound-notifications" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Quick Actions</h3>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span>Auto-copy answers</span>
+                        <small>Automatically copy answers to clipboard</small>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="quick-copy">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Answer Style</h3>
+                <div class="answer-styles">
+                    <button class="style-option active" data-style="detailed">
+                        <span>Detailed</span>
+                        <small>Comprehensive explanations</small>
+                    </button>
+                    <button class="style-option" data-style="concise">
+                        <span>Concise</span>
+                        <small>Brief, direct responses</small>
+                    </button>
+                    <button class="style-option" data-style="bullet-points">
+                        <span>Bullet Points</span>
+                        <small>Key points in list format</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span>AI Interview Assistant v1.0</span>
+            <div class="status-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7089 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18457 2.99721 7.13633 4.39828 5.49707C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.76489 14.1003 1.98234 16.07 2.86" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="22,4 12,14.01 9,11.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Active
+            </div>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
