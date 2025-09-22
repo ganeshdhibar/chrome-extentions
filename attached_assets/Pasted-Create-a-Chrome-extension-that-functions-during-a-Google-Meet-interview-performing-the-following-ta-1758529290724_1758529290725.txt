@@ -1,0 +1,167 @@
+Create a Chrome extension that functions during a Google Meet interview, performing the following tasks:
+
+Invisible and Non-Intrusive: The extension should not be visible to the interviewer or visible on the shared screen. It should only show up for the candidate.
+
+Real-Time Audio Capture: The extension must capture real-time audio from the Google Meet interview (with the candidate's permission).
+
+Speech-to-Text: Convert the captured audio into text in real time using a Speech-to-Text (STT) API.
+
+Detect Questions: Analyze the transcribed text to determine if the interviewer's statement is a question.
+
+AI-Generated Answers: If a question is detected, use an AI model (like OpenAI GPT) to generate a response to that question.
+
+Answer Display: Display the AI-generated answer on the candidate's screen in real-time, without interrupting the meeting or appearing on the shared screen.
+
+Real-Time Updates: Ensure the extension updates answers in real-time as the interviewer asks new questions.
+
+Key Features & Functional Requirements:
+
+Invisible Mode:
+
+The extension must work in the background and not be visible on the shared screen during the Google Meet interview.
+
+It should run without any intrusive pop-ups, overlays, or interface elements during the interview process.
+
+UI: The only visible UI should be for the candidate, either in the form of a floating, non-intrusive window (that stays on top of other windows) or a background notification (a minimal UI to show answers).
+
+Audio Capture from Google Meet:
+
+The extension should capture real-time audio during the Google Meet interview.
+
+Since Chrome extensions are restricted from directly accessing audio from web pages, you will need a workaround (like using a virtual audio device or leveraging WebRTC).
+
+Permissions: The extension must ask for the candidate’s permission to capture the audio stream from the browser.
+
+Speech-to-Text (STT):
+
+The captured audio should be converted to text using a real-time Speech-to-Text API. Potential options include:
+
+Google Cloud Speech-to-Text API
+
+Web Speech API (client-side)
+
+AssemblyAI or Deepgram
+
+Real-time Transcription: Ensure that the transcription happens in real time with minimal delay.
+
+Question Detection:
+
+After transcription, the extension needs to detect if the interviewer’s statement is a question.
+
+Use a combination of NLP (Natural Language Processing) techniques to:
+
+Identify if the transcribed text ends with a question mark (?).
+
+Classify sentences using AI models (e.g., OpenAI’s GPT) to check if the statement is indeed a question.
+
+Example: "Tell me about a time when you faced a challenge?" should be identified as a question.
+
+AI-Generated Answers:
+
+Once a question is detected, send the question to an AI model (like OpenAI’s GPT-3/4, or any other NLP model) to generate a relevant and concise answer.
+
+The model should be trained to respond in the context of common interview scenarios (e.g., behavioral questions, technical questions, etc.).
+
+Example prompt: "Generate an answer to this interview question: [INSERT QUESTION HERE]"
+
+Answer Display for the Candidate:
+
+Display the generated answer to the candidate in real-time:
+
+Use a floating overlay (e.g., a semi-transparent box) that stays on top of the Google Meet window.
+
+Make sure it doesn’t show up on the shared screen.
+
+The answer display should:
+
+Be non-intrusive, allowing the candidate to read it without disrupting their interaction with the interviewer.
+
+Automatically hide when not needed or after a set duration.
+
+If possible, customize the answer window to include features like:
+
+Highlighting key phrases or bullet points.
+
+Option to copy the answer to clipboard.
+
+User Experience:
+
+Non-intrusive Notifications: Instead of a full UI overlay, consider using a floating notification that fades in and out, allowing the candidate to view the answer without cluttering the screen.
+
+Auto-updating: As new questions are asked, the extension should update the answer in real-time without the candidate having to refresh or interact with the UI.
+
+Customizable UI: The candidate should be able to change the positioning, size, or opacity of the floating window, if desired.
+
+Performance:
+
+Ensure the extension has minimal impact on system performance, especially in terms of CPU usage and latency. This is critical for real-time operations.
+
+Handle edge cases like overlapping or multi-part questions to ensure the AI model provides coherent answers.
+
+Technical Requirements:
+
+Chrome Extension:
+
+Manifest v3 with appropriate permissions to capture audio, access Google Meet, and use APIs.
+
+Use background scripts for continuous processing of audio.
+
+Use content scripts to inject or overlay the non-intrusive answer UI.
+
+API Integration:
+
+Google Cloud Speech-to-Text or another real-time transcription service for converting audio to text.
+
+OpenAI GPT-3/4 (or another model) for generating interview answers.
+
+Use REST APIs to integrate these services with your extension.
+
+WebRTC or Virtual Audio Device:
+
+For capturing Google Meet audio, either use WebRTC or recommend the user install a virtual audio device that can route audio to the extension.
+
+Real-Time Audio Handling:
+
+Implement real-time streaming and handling of the audio for minimal delay between the interview and the answer generation.
+
+Steps to Build:
+
+Initial Setup:
+
+Set up the Chrome extension manifest, background script, and content script.
+
+Implement the UI for displaying answers in a floating window or overlay that is not visible in the shared screen.
+
+Audio Capture:
+
+Investigate capturing audio from Google Meet using the WebRTC API or virtual audio devices.
+
+Speech-to-Text:
+
+Integrate a Speech-to-Text API to transcribe the live audio into text in real-time.
+
+Handle transcriptions asynchronously and efficiently.
+
+Question Detection:
+
+Implement NLP logic to identify whether the transcribed text is a question.
+
+Use AI models (e.g., OpenAI GPT) for natural language understanding.
+
+Answer Generation:
+
+Send detected questions to the OpenAI API to generate appropriate interview answers.
+
+Format the responses to be concise and relevant.
+
+UI and Display:
+
+Develop a floating UI for displaying the answers on the candidate’s screen.
+
+Ensure the overlay is non-intrusive and can be dismissed or minimized by the user.
+
+Testing and Optimization:
+
+Test the extension on Google Meet and other video conferencing platforms to ensure compatibility.
+
+Optimize performance, especially the speed and accuracy of transcription and answer generation.
